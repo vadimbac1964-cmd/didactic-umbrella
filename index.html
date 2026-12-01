@@ -3,399 +3,662 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Консультант ЗЗСО — Пульт директора (Умовний ліцей № 1)</title>
+  <title>Консультант ЗЗСО — Пульт управлінського рішення</title>
   <style>
     :root {
-      --bg: #f3f5f8;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #1c2430;
-      --muted: #5a6577;
+      --navy: #0b2545;
+      --navy-2: #13315c;
       --accent: #1d4ed8;
-      --accent-hover: #1e40af;
       --accent-soft: #eff6ff;
-      --border: #d9e1ec;
-      --ok: #15803d;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe2ea;
       --warn-bg: #fffbeb;
       --warn-border: #f59e0b;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
+
     header {
-      background: #0f172a;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
       color: #ffffff;
-      padding: 18px 24px;
-      border-bottom: 3px solid var(--accent);
+      padding: 20px 28px;
+      border-bottom: 4px solid #2563eb;
     }
+
     header h1 {
-      margin: 0 0 4px 0;
-      font-size: 20px;
-      font-weight: 600;
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
     }
+
     header p {
       margin: 0;
-      font-size: 13px;
+      font-size: 14px;
       color: #cbd5e1;
     }
+
     .container {
-      max-width: 1200px;
-      margin: 20px auto;
-      padding: 0 16px 32px 16px;
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 18px 40px;
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 20px;
+      grid-template-columns: 360px 1fr;с
+      gap: 22px;
+      align-items: start;
     }
-    @media (max-width: 900px) {
-      .container { grid-template-columns: 1fr; }
+
+    @media (max-width: 920px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
     }
+
     .card h2 {
-      margin: 0 0 14px 0;
-      font-size: 16px;
-      color: #0f172a;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      margin: 0 0 14px;
+      font-size: 17px;
+      color: var(--navy);
     }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--navy-2);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin: 12px 0 5px 0;
+      margin-bottom: 6px;
       color: #334155;
     }
-    select, textarea {
+
+    select,
+    textarea {
       width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       font-size: 14px;
       font-family: inherit;
-      background: #fff;
       color: var(--text);
+      background: #ffffff;
     }
-    select:focus, textarea:focus {
+
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
+
     textarea {
-      min-height: 76px;
+      min-height: 92px;
       resize: vertical;
     }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
     .badge {
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 6px;
-      margin-bottom: 10px;
     }
-    .section-block {
-      margin-bottom: 16px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
+
+    .badge-level {
+      background: #f1f5f9;
+      color: var(--navy);
+      border-color: #cbd5e1;
+    }
+
+    .level-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--navy-2);
       border-radius: 8px;
-      background: #fafbfc;
-    }
-    .section-title {
-      font-weight: 700;
+      padding: 12px 14px;
+      margin-top: 10px;
       font-size: 14px;
-      color: var(--accent);
-      margin-bottom: 6px;
     }
+
+    .level-box strong {
+      color: var(--navy);
+    }
+
     .warn-box {
-      margin-top: 8px;
-      padding: 8px 10px;
       background: var(--warn-bg);
-      border-left: 3px solid var(--warn-border);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
       font-size: 13px;
       color: #78350f;
-      border-radius: 4px;
     }
-    .checklist {
-      list-style: none;
-      padding: 0;
-      margin: 8px 0 0 0;
+
+    .checklist-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
     }
-    .checklist li {
+
+    .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 14px;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
     }
-    .checklist li:last-child { border-bottom: none; }
-    .checklist input[type="checkbox"] {
+
+    .check-item input[type="checkbox"] {
       margin-top: 3px;
       width: 16px;
       height: 16px;
+      accent-color: var(--accent);
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .done-text {
+
+    .check-item span {
+      font-size: 14px;
+    }
+
+    .check-item input[type="checkbox"]:checked + span {
       text-decoration: line-through;
       color: var(--muted);
     }
-    .progress-bar {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ok);
-      margin-bottom: 6px;
+
+    ul.clarify-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
     }
-    .prompt-box {
+
+    ul.clarify-list li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    pre.prompt-box {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 12px;
-      border-radius: 8px;
-      font-family: Consolas, monospace;
+      padding: 14px;
+      border-radius: 10px;
       font-size: 13px;
       white-space: pre-wrap;
-      margin-top: 8px;
+      word-break: break-word;
+      margin: 10px 0 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
+
     .btn {
-      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
       border: none;
-      border-radius: 7px;
+      border-radius: 8px;
       padding: 10px 16px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn:hover { background: var(--accent-hover); }
+
+    .btn:hover {
+      background: #1e40af;
+    }
+
     .copy-status {
-      display: inline-block;
       margin-left: 10px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--ok);
+      color: var(--ok-border);
+    }
+
+    .helper-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Консультант ЗЗСО — Пульт управлінського рішення (Умовний ліцей № 1)</h1>
-    <p>Навчальний тренажер для директора та заступника директора з навчально-виховної роботи</p>
+    <h1>Консультант ЗЗСО — Пульт управлінського рішення</h1>
+    <p>Навчальний тренажер для директора, заступника директора та слухачів з управління й адміністрування (усі рівні ЗЗСО та типові запити)</p>
   </header>
 
-  <div class="container">
-    <!-- Ліва панель: налаштування -->
-    <div class="card">
+  <main class="container">
+    <section class="card">
       <h2>1. Параметри закладу та кейсу</h2>
 
-      <label for="schoolLevel">Рівень освіти закладу:</label>
-      <select id="schoolLevel">
-        <option value="Ліцей (10–11/12 класи, профільне навчання)">Ліцей (10–11/12 класи)</option>
-        <option value="Гімназія (5–9 класи)">Гімназія (5–9 класи)</option>
-        <option value="Початкова школа (1–4 класи)">Початкова школа (1–4 класи)</option>
-      </select>
-
-      <label for="studyFormat">Формат навчання:</label>
-      <select id="studyFormat">
-        <option value="Змішаний (очно + дистанційно)">Змішаний (очно + дистанційно)</option>
-        <option value="Очний (з використанням укриття)">Очний</option>
-        <option value="Дистанційний">Дистанційний</option>
-      </select>
-
-      <label for="schoolStatus">Статус закладу:</label>
-      <select id="schoolStatus">
-        <option value="Комунальний ЗЗСО (опорний заклад)">Комунальний ЗЗСО (опорний)</option>
-        <option value="Комунальний ЗЗСО (звичайний)">Комунальний ЗЗСО (звичайний)</option>
-      </select>
-
-      <label for="caseType">Управлінська ситуація:</label>
-      <select id="caseType">
-        <option value="profile">Комплектування 10-х класів та вибір профілів</option>
-        <option value="workload">Розподіл педагогічного навантаження та заміна уроків</option>
-        <option value="quality">Внутрішня система забезпечення якості освіти (ВСЗЯО)</option>
-        <option value="continuity">Навчання під час тривог і відключень світла/зв'язку</option>
-      </select>
-
-      <label for="extraNote">Додатковий акцент директора (необов'язково):</label>
-      <textarea id="extraNote" placeholder="Наприклад: у 10-А класі 26 учнів, частина перебуває за кордоном..."></textarea>
-    </div>
-
-    <!-- Права панель: результат -->
-    <div class="card">
-      <div class="badge" id="schoolBadge">Умовний ліцей № 1</div>
-      <h2>2. Структурований розбір (4 блоки стандарту)</h2>
-
-      <div class="section-block">
-        <div class="section-title">1. Суть рішення</div>
-        <div id="essenceText"></div>
+      <div class="field">
+        <label for="levelSelect">Рівень освіти закладу:</label>
+        <select id="levelSelect">
+          <option value="pochatkova">Початкова школа (1–4 класи)</option>
+          <option value="gimnaziya">Гімназія (5–9 класи)</option>
+          <option value="litsey" selected>Ліцей (10–11/12 класи)</option>
+          <option value="all_levels">Увесь ЗЗСО (1–12 класи, комплексний кейс)</option>
+        </select>
       </div>
 
-      <div class="section-block">
-        <div class="section-title">2. Нормативний орієнтир (вижимка перед посиланням)</div>
-        <div id="lawText"></div>
-        <div class="warn-box">
-          <strong>Правило перевірки:</strong> перед підписанням наказу звірте чинну редакцію та точні реквізити нормативного акта на офіційному порталі ВРУ / МОН.
+      <div class="field">
+        <label for="formatSelect">Формат навчання:</label>
+        <select id="formatSelect">
+          <option value="Очний">Очний</option>
+          <option value="Дистанційний">Дистанційний</option>
+          <option value="Змішаний (очно + дистанційно)" selected>Змішаний (очно + дистанційно)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="statusSelect">Статус закладу:</label>
+        <select id="statusSelect">
+          <option value="Комунальний ЗЗСО">Комунальний ЗЗСО</option>
+          <option value="Комунальний ЗЗСО (опорний)" selected>Комунальний ЗЗСО (опорний)</option>
+          <option value="Приватний ЗЗСО">Приватний ЗЗСО</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="situationSelect">Управлінська ситуація:</label>
+        <select id="situationSelect">
+          <option value="profile_10">Комплектування 10-х класів і вибір профілів</option>
+          <option value="workload">Розподіл педагогічного навантаження та вакансії</option>
+          <option value="vsyako">Внутрішня система забезпечення якості освіти (ВСЗЯО)</option>
+          <option value="emergencies" selected>Навчання під час тривог і відключень світла/зв'язку</option>
+          <option value="cadres_attestation">Кадри, атестація та підвищення кваліфікації педагогів</option>
+          <option value="parents_community">Взаємодія з батьками, піклувальною радою та громадою</option>
+          <option value="docs_orders">Локальні акти, накази та управлінський документообіг</option>
+          <option value="inclusion_wellbeing">Інклюзивне навчання, адаптація та психоемоційний стан</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="accentInput">Додатковий акцент або довільне запитання директора (необов'язково):</label>
+        <textarea id="accentInput" placeholder="Наприклад: у 2-Б класі 24 учні, частина виїхала; або запитання щодо атестації вчителя початкових класів чи організації гуртків у гімназії..."></textarea>
+        <div class="helper-note">Можна вписати будь-який конкретний запит — він автоматично додасться у готовий запит нижче.</div>
+      </div>
+    </section>
+
+    <div>
+      <section class="card">
+        <div class="badge-row">
+          <span class="badge" id="contextBadge">Умовний заклад • Ліцей (10–11/12 класи)</span>
+          <span class="badge badge-level" id="levelTag">Специфіка рівня: старша профільна школа</span>
         </div>
-      </div>
 
-      <div class="section-block">
-        <div class="section-title">3. Що зробити в школі (інтерактивний чек-лист)</div>
-        <div class="progress-bar" id="progressBar">Виконано: 0 з 4</div>
-        <ul class="checklist" id="checklistContainer"></ul>
-      </div>
+        <h2>2. Структурований розбір (4 блоки стандарту)</h2>
 
-      <div class="section-block">
-        <div class="section-title">4. Уточнення для уточнення рішення</div>
-        <div id="clarifyText"></div>
-      </div>
+        <div class="card" style="margin-bottom: 14px;">
+          <h3>1. Суть рішення</h3>
+          <p id="essenceText" style="margin: 0;"></p>
+          <div class="level-box" id="levelEssenceBox"></div>
+        </div>
 
-      <div class="section-block">
-        <div class="section-title">5. Готовий запит для навички @консультант-ззсо</div>
-        <div class="prompt-box" id="promptOutput"></div>
-        <button class="btn" id="copyBtn">Скопіювати запит для консультанта</button>
+        <div class="card" style="margin-bottom: 14px;">
+          <h3>2. Нормативний орієнтир (вижимка перед посиланням)</h3>
+          <p id="normText" style="margin: 0;"></p>
+          <div class="warn-box">
+            <strong>Правило перевірки:</strong> перед підписанням наказу або ухваленням остаточного рішення звірте чинну редакцію та точні реквізити нормативного акта на офіційному порталі ВРУ / МОН.
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px;">
+          <h3>3. Що зробити в школі (інтерактивний чек-лист)</h3>
+          <div class="checklist-meta" id="checklistCounter">Виконано: 0 з 4</div>
+          <div id="checklistContainer"></div>
+        </div>
+
+        <div class="card" style="margin-bottom: 0;">
+          <h3>4. Уточнення для точнішого рішення</h3>
+          <ul class="clarify-list" id="clarifyList"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5. Готовий запит для консультанта / агента</h2>
+        <p style="margin: 0 0 8px; font-size: 14px; color: var(--muted);">
+          Скопіюйте сформований запит і надішліть його у чат з консультантом, щоб отримати розгорнуту відповідь під ваш конкретний випадок або довільне запитання.
+        </p>
+        <pre class="prompt-box" id="promptOutput"></pre>
+        <button type="button" class="btn" id="copyBtn">Скопіювати запит</button>
         <span class="copy-status" id="copyStatus"></span>
-      </div>
+      </section>
     </div>
-  </div>
+  </main>
 
   <script>
-    const casesData = {
-      profile: {
-        essence: "Директор затверджує мережу профільних 10-х класів на підставі заяв учнів/батьків, наявної кадрової та матеріально-технічної бази закладу, не допускаючи безпідставної відмови в зарахуванні.",
-        law: "Законодавство про повну загальну середню освіту закріплює право закладу визначати профілі навчання в межах освітньої програми ліцею та автономії школи, але зобов'язує дотримуватися встановленої наповнюваності класів і порядку зарахування. (Точні реквізити та чинну редакцію порядку зарахування та змін 2024–2026 рр. слід звірити за офіційним текстом МОН).",
-        steps: [
-          "Зібрати та зареєструвати заяви батьків/учнів щодо вибору профілю навчання.",
-          "Перевірити наявність кваліфікованих педагогів та кабінетів під обрані профілі.",
-          "Погодити проєкт освітньої програми та навчального плану на засіданні педагогічної ради.",
-          "Підготувати проєкт наказу про формування мережі класів на новий навчальний рік."
-        ],
-        clarify: "Скільки фактично заяв подано на кожен профіль? Чи є в класі учні з особливими освітніми потребами або діти, які навчаються дистанційно з-за кордону?"
+    const LEVELS = {
+      pochatkova: {
+        label: "Початкова школа (1–4 класи)",
+        shortTag: "Початкова школа (1–4 класи): адаптація, базові навички та супровід батьків",
+        essenceAddon: "Для початкової школи (1–4 класи) ключовим є плавна адаптація молодших школярів, формування базових навичок читання, письма й лічби, безпечний супровід у межах школи та регулярна комунікація з батьками."
       },
-      workload: {
-        essence: "Попередній розподіл годин здійснюється до завершення навчального року за погодженням із профспілковим комітетом, а зміни впродовж року оформлюються окремими наказами лише за наявності законних підстав.",
-        law: "Педагогічне навантаження вчителя обсягом менше тарифної ставки встановлюється лише за його письмовою згодою, а заміна тимчасово відсутнього вчителя фіксується наказом та в журналі обліку пропущених і замінених уроків. (Актуальні умови оплати праці та накази МОН щодо навантаження потрібно звірити в чинній редакції).",
-        steps: [
-          "Звірити години робочого навчального плану з тарифікаційним списком.",
-          "Отримати письмову згоду вчителів, у яких навантаження менше 18 годин.",
-          "Погодити попередній розподіл навантаження з виборним органом профспілки.",
-          "Видати наказ по закладу та ознайомити педагогів під підпис."
-        ],
-        clarify: "Чи йдеться про первинну тарифікацію на вересень, чи про перерозподіл годин посеред семестру через звільнення/лікарняний педагога?"
+      gimnaziya: {
+        label: "Гімназія (5–9 класи)",
+        shortTag: "Гімназія (5–9 класи): перехід до предметного навчання, мотивація та профорієнтація",
+        essenceAddon: "Для гімназії (5–9 класи) критичними є перехід від одного вчителя до предметної системи, підтримка навчальної мотивації підлітків, профілактика булінгу та перші кроки до вибору профілю."
       },
-      quality: {
-        essence: "Керівник організовує самооцінювання освітніх та управлінських процесів за чотирма напрямами ВСЗЯО, щоб виявити реальні ризики якості навчання й зафіксувати їх у річному плані роботи.",
-        law: "Закон «Про повну загальну середню освіту» покладає на керівника закладу відповідальність за функціонування внутрішньої системи забезпечення якості освіти (освітнє середовище, система оцінювання здобувачів, педагогічна діяльність, управлінські процеси). (Методичні рекомендації Державної служби якості освіти слід перевірити в актуальній версії).",
-        steps: [
-          "Визначити робочу групу з моніторингу та самооцінювання наказом директора.",
-          "Провести опитування учнів, батьків і педагогів за обраним напрямом ВСЗЯО.",
-          "Узагальнити результати у довідці та винести на обговорення педагогічної ради.",
-          "Включити управлінські рішення з усунення недоліків до річного плану роботи закладу."
-        ],
-        clarify: "Чи планується цього року комплексне самооцінювання всіх 4 напрямів, чи фокусуємося лише на одному (наприклад, об'єктивності оцінювання під час змішаного навчання)?"
+      litsey: {
+        label: "Ліцей (10–11/12 класи)",
+        shortTag: "Ліцей (10–11/12 класи): профільність, індивідуальні траєкторії та підготовка до випуску",
+        essenceAddon: "Для ліцею (10–11/12 класи) пріоритетом є якісна реалізація обраних профілів, формування індивідуальних освітніх траєкторій, академічна доброчесність і цілеспрямована підготовка учнів до підсумкової атестації / вступу."
       },
-      continuity: {
-        essence: "Керівник закладу визначає чіткий алгоритм дій під час повітряної тривоги та відключень електроенергії/зв'язку: пріоритет — безпека учасників освітнього процесу, а зміст і форму виконання завдань адаптують так, щоб не перевантажувати учнів у несинхронному режимі.",
-        law: "Організація освітнього процесу в умовах воєнного стану спирається на вимоги безпеки життєдіяльності, гнучке планування занять та внутрішні локальні акти закладу (положення про внутрішню систему якості, правила поведінки/безпеки, організацію дистанційного чи змішаного навчання). (Конкретні накази МОН і актуальні вимоги безпеки та організації навчання слід перевірити в чинній редакції).",
-        steps: [
-          "Затвердити або оновити алгоритм дій учасників освітнього процесу під час тривог і знеструмлень.",
-          "Узгодити з учителями формат асинхронних матеріалів без обов'язкового онлайн-зв'язку під час відключень.",
-          "Проінформувати батьків і учнів про канали зв'язку та порядок відпрацювання/засвоєння тем.",
-          "Проконтролювати ведення обліку занять без надмірного бюрократичного навантаження на педагогів."
-        ],
-        clarify: "Які саме перебої переважають у закладі — тривалі повітряні тривоги під час очних занять чи тривалі відключення світла та інтернету вдома в учнів і вчителів?"
+      all_levels: {
+        label: "Увесь ЗЗСО (1–12 класи)",
+        shortTag: "Увесь ЗЗСО (1–12 класи): єдина політика закладу з урахуванням вікових особливостей",
+        essenceAddon: "Оскільки рішення охоплює початкову, базову та старшу ланки одночасно, керівнику важливо узгодити єдині правила закладу, але адаптувати форму, темп і вимоги під кожну вікову групу."
       }
     };
 
-    const schoolLevel = document.getElementById("schoolLevel");
-    const studyFormat = document.getElementById("studyFormat");
-    const schoolStatus = document.getElementById("schoolStatus");
-    const caseType = document.getElementById("caseType");
-    const extraNote = document.getElementById("extraNote");
+    const SITUATIONS = {
+      profile_10: {
+        title: "Комплектування 10-х класів і вибір профілів",
+        essence: "Керівник формує профільні класи на основі освітніх запитів учнів та батьків, кадрової спроможності закладу і вимог освітньої програми, заздалегідь пояснюючи правила зарахування та можливі варіанти вибору.",
+        norm: "Організація профільної середньої освіти та зарахування учнів регламентуються Законом України «Про повну загальну середню освіту», Порядком зарахування, відрахування та переведення учнів до державних та комунальних закладів освіти, а також освітньою програмою конкретного закладу.",
+        checklist: [
+          "Провести опитування учнів та батьків щодо обраних профілів і вибіркових предметів.",
+          "Звірити кадрове забезпечення та навчальний план із запланованою мережею класів.",
+          "Оприлюднити прозорі критерії формування класів та порядок подання заяв.",
+          "Підготувати проєкт наказу про формування класів і затвердити його після перевірки контингенту."
+        ],
+        clarify: [
+          "Які профілі навчання плануються в закладі та скільки заяв уже подано?",
+          "Чи вистачає вчителів відповідної кваліфікації для викладання профільних предметів?",
+          "Чи є потреба в об'єднанні або поділі груп на підгрупи в межах нормативів?"
+        ]
+      },
+      workload: {
+        title: "Розподіл педагогічного навантаження та вакансії",
+        essence: "Керівник розподіляє педагогічне навантаження прозоро, заздалегідь і з урахуванням інтересів якості освіти, поєднуючи штатних педагогів, сумісників і за потреби закриваючи вакантні години.",
+        norm: "Порядок визначення педагогічного навантаження регулюється Законом України «Про повну загальну середню освіту», Кодексом законів про працю України та галузевими нормативними актами щодо оплати праці й робочого часу педагогічних працівників.",
+        checklist: [
+          "Уточнити прогнозну кількість класів, груп і годин за освітньою програмою.",
+          "Попередньо узгодити навантаження з кожним учителем та зафіксувати пропозиції.",
+          "Визначити наявні вакансії та розмістити інформацію про вакантні посади.",
+          "Оформити розподіл навантаження наказом керівника з дотриманням трудового законодавства."
+        ],
+        clarify: [
+          "Яка середня тижнева кількість годин у вчителів основного предмета та чи є перевантаження/недовантаження?",
+          "Які саме посади або години залишаються вакантними на початок періоду?",
+          "Чи є в закладі сумісники або вчителі, які працюють у кількох класах/рівнях?"
+        ]
+      },
+      vsyako: {
+        title: "Внутрішня система забезпечення якості освіти (ВСЗЯО)",
+        essence: "Керівник організовує самооцінювання освітніх та управлінських процесів за чотирма напрямами ВСЗЯО, щоб виявити реальні ризики якості навчання й зафіксувати їх у річному плані роботи.",
+        norm: "Закон «Про повну загальну середню освіту» покладає на керівника закладу відповідальність за функціонування внутрішньої системи забезпечення якості освіти (освітнє середовище, система оцінювання здобувачів, педагогічна діяльність, управлінські процеси). (Методичні рекомендації Державної служби якості освіти слід перевірити в актуальній версії).",
+        checklist: [
+          "Визначити робочу групу з моніторингу та самооцінювання наказом директора.",
+          "Провести опитування учнів, батьків і педагогів за обраним напрямом ВСЗЯО.",
+          "Узагальнити результати у довідці та винести на обговорення педагогічної ради.",
+          "Включити адресні заходи вдосконалення до річного плану роботи закладу."
+        ],
+        clarify: [
+          "Який із чотирьох напрямів ВСЗЯО обрано пріоритетним у поточному навчальному році?",
+          "Чи затверджено в закладі власне Положення про внутрішню систему забезпечення якості освіти?",
+          "Які інструменти збору даних (анкети, спостереження уроків, аналіз успішності) вже готові?"
+        ]
+      },
+      emergencies: {
+        title: "Навчання під час тривог і відключень світла/зв'язку",
+        essence: "Керівник закладу визначає чіткий алгоритм дій під час повітряної тривоги та відключень електроенергії/зв'язку: пріоритет — безпека учасників освітнього процесу, а зміст і форму виконання завдань адаптують так, щоб не перевантажувати учнів у несинхронному режимі.",
+        norm: "Організація освітнього процесу в умовах воєнного стану спирається на вимоги безпеки життєдіяльності, гнучке планування занять та внутрішні локальні акти закладу (положення про внутрішню систему якості, правила поведінки/безпеки, організацію дистанційного чи змішаного навчання). (Конкретні накази МОН і актуальні вимоги безпеки та організації навчання слід перевірити в чинній редакції).",
+        checklist: [
+          "Затвердити або оновити алгоритм дій учасників освітнього процесу під час тривог і знеструмлень.",
+          "Узгодити з учителями формат асинхронних матеріалів без обов'язкового онлайн-зв'язку під час відключень.",
+          "Налагодити резервні канали інформування батьків і учнів (месенджери, оголошення, офлайн-завдання).",
+          "Провести інструктаж із педагогами та учнями щодо переходу в укриття і відновлення занять після відбою."
+        ],
+        clarify: [
+          "Який рівень і місткість укриття та чи є резервне живлення/зв'язок у будівлі закладу?",
+          "Як розподілені години між синхронним і асинхронним навчанням у розкладі?",
+          "Яка частка учнів і вчителів стикається з тривалими відключеннями світла або інтернету?"
+        ]
+      },
+      cadres_attestation: {
+        title: "Кадри, атестація та підвищення кваліфікації педагогів",
+        essence: "Керівник вибудовує планову роботу з педагогічними кадрами: своєчасно супроводжує атестацію, підтримує індивідуальне підвищення кваліфікації та допомагає молодим і досвідченим учителям освоювати актуальні методики.",
+        norm: "Питання атестації та підвищення кваліфікації педагогічних працівників регулюються Законом України «Про освіту», Законом «Про повну загальну середню освіту» та чинним Положенням про атестацію педагогічних працівників. (Актуальну редакцію положення та порядок підвищення кваліфікації слід перевірити на офіційних ресурсах).",
+        checklist: [
+          "Перевірити перспективний та поточний списки педагогів, які підлягають черговій або позачерговій атестації.",
+          "Сформувати або оновити склад атестаційної комісії та затвердити графік засідань.",
+          "Проконтролювати виконання вимог щодо підвищення кваліфікації та облік сертифікатів.",
+          "Організувати методичну підтримку педагогів, які впроваджують нові підходи до навчання та оцінювання."
+        ],
+        clarify: [
+          "Скільки педагогів проходять атестацію в цьому навчальному році та чи є спірні питання?",
+          "Чи сформовано атестаційну комісію та чи дотримано строків подання документів?",
+          "Які методичні теми найбільше потребують підвищення кваліфікації колективу?"
+        ]
+      },
+      parents_community: {
+        title: "Взаємодія з батьками, піклувальною радою та громадою",
+        essence: "Керівник підтримує відкриту, коректну та прозору комунікацію з батьками й засновником/громадою, розмежовуючи освітні рішення, добровільну допомогу та повноваження органів громадського самоврядування.",
+        norm: "Взаємодія закладу освіти з учасниками освітнього процесу, батьківським самоврядуванням і засновником ґрунтується на Законі «Про освіту», Законі «Про повну загальну середню освіту», Статуті закладу та вимогах прозорості й доброчесності.",
+        checklist: [
+          "Визначити єдині канали та регламент комунікації адміністрації, класних керівників і батьків.",
+          "Підготувати зрозуміле роз'яснення щодо організації навчання, оцінювання та правил безпеки.",
+          "Забезпечити прозорість звітування щодо діяльності закладу та використання ресурсів.",
+          "Організувати конструктивну співпрацю із засновником / громадою щодо потреб закладу."
+        ],
+        clarify: [
+          "Яке конкретне питання або конфлікт виник у комунікації з батьками чи громадою?",
+          "Чи діють у закладі органи батьківського самоврядування або піклувальна рада?",
+          "Які рішення потребують офіційного роз'яснення від адміністрації?"
+        ]
+      },
+      docs_orders: {
+        title: "Локальні акти, накази та управлінський документообіг",
+        essence: "Керівник упорядковує внутрішні документи закладу так, щоб положення, накази та протоколи відповідали чинному законодавству, не дублювали зайвого й реально допомагали в управлінні.",
+        norm: "Внутрішня нормативна база закладу формується на підставі законів України «Про освіту» та «Про повну загальну середню освіту», Статуту закладу та правил діловодства/архівного зберігання документів.",
+        checklist: [
+          "Провести ревізію чинних положень, правил і наказів з основної діяльності та кадрових питань.",
+          "Виявити застарілі локальні акти, які потребують оновлення або скасування.",
+          "Перевірити наявність обов'язкових протоколів педагогічної ради та додатків до наказів.",
+          "Закріпити відповідальних за ведення та зберігання документів у паперовій і електронній формі."
+        ],
+        clarify: [
+          "Який саме документ, наказ чи локальне положення потрібно підготувати або перевірити?",
+          "Чи ведеться в закладі електронний документообіг / АІКОМ та які є обмеження?",
+          "Чи є терміни підготовки документа, пов'язані з перевіркою або початком періоду?"
+        ]
+      },
+      inclusion_wellbeing: {
+        title: "Інклюзивне навчання, адаптація та психоемоційний стан",
+        essence: "Керівник створює підтримувальне середовище для учнів з особливими освітніми потребами (ООП) та всіх учасників освітнього процесу, координуючи роботу асистентів, фахівців ІРЦ, педагогів і психологічної служби.",
+        norm: "Організація інклюзивного навчання регулюється Законом «Про освіту», Законом «Про повну загальну середню освіту» та Порядком організації інклюзивного навчання у закладах загальної середньої освіти.",
+        checklist: [
+          "Перевірити актуальність висновків ІРЦ та індивідуальних програм розвитку (ІПР) для учнів з ООП.",
+          "Узгодити функціонал асистентів учителів / асистентів учнів і розклад корекційно-розвиткових занять.",
+          "Організувати підтримку психологічної служби та заходи з адаптації і психоемоційного благополуччя.",
+          "Регулярно аналізувати прогрес учнів разом із командою супроводу та батьками."
+        ],
+        clarify: [
+          "Скільки учнів з ООП навчається в закладі та за якими рівнями освіти?",
+          "Чи вистачає асистентів учителів і фахівців для проведення корекційно-розвиткових занять?",
+          "Які труднощі в адаптації або психоемоційному стані учнів і педагогів вийшли на перший план?"
+        ]
+      }
+    };
 
-    const schoolBadge = document.getElementById("schoolBadge");
+    const levelSelect = document.getElementById("levelSelect");
+    const formatSelect = document.getElementById("formatSelect");
+    const statusSelect = document.getElementById("statusSelect");
+    const situationSelect = document.getElementById("situationSelect");
+    const accentInput = document.getElementById("accentInput");
+
+    const contextBadge = document.getElementById("contextBadge");
+    const levelTag = document.getElementById("levelTag");
     const essenceText = document.getElementById("essenceText");
-    const lawText = document.getElementById("lawText");
+    const levelEssenceBox = document.getElementById("levelEssenceBox");
+    const normText = document.getElementById("normText");
     const checklistContainer = document.getElementById("checklistContainer");
-    const progressBar = document.getElementById("progressBar");
-    const clarifyText = document.getElementById("clarifyText");
+    const checklistCounter = document.getElementById("checklistCounter");
+    const clarifyList = document.getElementById("clarifyList");
     const promptOutput = document.getElementById("promptOutput");
     const copyBtn = document.getElementById("copyBtn");
     const copyStatus = document.getElementById("copyStatus");
 
-    function updateProgress() {
+    function updateCounter() {
       const boxes = checklistContainer.querySelectorAll('input[type="checkbox"]');
-      let checked = 0;
-      boxes.forEach(box => {
-        const span = box.nextElementSibling;
-        if (box.checked) {
-          checked++;
-          span.classList.add("done-text");
-        } else {
-          span.classList.remove("done-text");
-        }
-      });
-      progressBar.textContent = `Виконано: ${checked} з ${boxes.length}`;
+      const checked = Array.from(boxes).filter((b) => b.checked).length;
+      checklistCounter.textContent = `Виконано: ${checked} з ${boxes.length}`;
+    }
+
+    function buildPrompt(levelObj, formatVal, statusVal, sitObj, accentVal) {
+      const accentLine = accentVal.trim()
+        ? accentVal.trim()
+        : "немає (надай універсальний практичний розбір для керівника)";
+
+      return [
+        `Рівень освіти закладу: ${levelObj.label}`,
+        `Формат навчання: ${formatVal}`,
+        `Статус закладу: ${statusVal}`,
+        `Управлінська ситуація: ${sitObj.title}`,
+        `Додатковий акцент або запитання директора: ${accentLine}`,
+        "",
+        "Дай відповідь за структурою: 1. Суть рішення; 2. Нормативний орієнтир (з перевіркою чинної редакції); 3. Що зробити в школі; 4. Уточнення."
+      ].join("\n");
     }
 
     function render() {
-      const selectedKey = caseType.value;
-      const data = casesData[selectedKey];
-      const caseTitle = caseType.options[caseType.selectedIndex].text;
+      const levelKey = levelSelect.value;
+      const sitKey = situationSelect.value;
+      const levelObj = LEVELS[levelKey];
+      const sitObj = SITUATIONS[sitKey];
+      const formatVal = formatSelect.value;
+      const statusVal = statusSelect.value;
+      const accentVal = accentInput.value;
 
-      schoolBadge.textContent = `Умовний заклад • ${schoolLevel.value}`;
-      essenceText.textContent = data.essence;
-      lawText.textContent = data.law;
-      clarifyText.textContent = data.clarify;
+      contextBadge.textContent = `Умовний заклад • ${levelObj.label}`;
+      levelTag.textContent = levelObj.shortTag;
+
+      essenceText.textContent = sitObj.essence;
+      levelEssenceBox.innerHTML = `<strong>Акцент для рівня «${levelObj.label}»:</strong> ${levelObj.essenceAddon}`;
+      normText.textContent = sitObj.norm;
 
       checklistContainer.innerHTML = "";
-      data.steps.forEach((step, index) => {
-        const li = document.createElement("li");
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.id = "step_" + index;
-        cb.addEventListener("change", updateProgress);
+      sitObj.checklist.forEach((item, idx) => {
+        const labelEl = document.createElement("label");
+        labelEl.className = "check-item";
 
-        const span = document.createElement("span");
-        span.textContent = step;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = `chk_${sitKey}_${idx}`;
+        checkbox.addEventListener("change", updateCounter);
 
-        li.appendChild(cb);
-        li.appendChild(span);
-        checklistContainer.appendChild(li);
+        const spanEl = document.createElement("span");
+        spanEl.textContent = item;
+
+        labelEl.appendChild(checkbox);
+        labelEl.appendChild(spanEl);
+        checklistContainer.appendChild(labelEl);
       });
-      updateProgress();
 
-      const noteLine = extraNote.value.trim()
-        ? `\nДодаткові обставини: ${extraNote.value.trim()}`
-        : "";
+      updateCounter();
 
-      promptOutput.textContent =
-`Консультант-ззсо, розбери управлінську ситуацію для умовного закладу освіти:
-- Рівень закладу: ${schoolLevel.value}
-- Формат навчання: ${studyFormat.value}
-- Статус закладу: ${schoolStatus.value}
-- Ситуація: ${caseTitle}${noteLine}
+      clarifyList.innerHTML = "";
+      sitObj.clarify.forEach((q) => {
+        const li = document.createElement("li");
+        li.textContent = q;
+        clarifyList.appendChild(li);
+      });
 
-Дай відповідь за моїм стандартом у 4 блоках (спочатку суть норми та вижимка, потім документ для звірки).`;
+      promptOutput.textContent = buildPrompt(levelObj, formatVal, statusVal, sitObj, accentVal);
+      copyStatus.textContent = "";
     }
 
-    [schoolLevel, studyFormat, schoolStatus, caseType].forEach(el => {
+    function fallbackCopy(text) {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.left = "-9999px";
+      document.body.appendChild(helper);
+      helper.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+
+      document.body.removeChild(helper);
+      return copied;
+    }
+
+    function showCopyStatus(msg) {
+      copyStatus.textContent = msg;
+      setTimeout(() => {
+        if (copyStatus.textContent === msg) {
+          copyStatus.textContent = "";
+        }
+      }, 2500);
+    }
+
+    [levelSelect, formatSelect, statusSelect, situationSelect, accentInput].forEach((el) => {
+      el.addEventListener("input", render);
       el.addEventListener("change", render);
     });
-    extraNote.addEventListener("input", render);
 
-    copyBtn.addEventListener("click", () => 
-      navigator.clipboard.writeText(promptOutput.textContent).then(() => {
-        copyStatus.textContent = "Запит скопійовано!";
-        setTimeout(() => { copyStatus.textContent = ""; }, 2500);
-      });
+    copyBtn.addEventListener("click", () => {
+      const text = promptOutput.textContent || "";
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showCopyStatus("Запит скопійовано!");
+        }).catch(() => {
+          const ok = fallbackCopy(text);
+          showCopyStatus(ok ? "Запит скопійовано!" : "Виділіть текст вручну та натисніть Ctrl+C");
+        });
+      } else {
+        const ok = fallbackCopy(text);
+        showCopyStatus(ok ? "Запит скопійовано!" : "Виділіть текст вручну та натисніть Ctrl+C");
+      }
     });
 
     render();
